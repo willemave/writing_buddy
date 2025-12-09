@@ -131,7 +131,7 @@ pytest app/tests/ -v       # Run tests
 
 ### Running the App
 ```bash
-# Local development
+# Backend
 uv sync && . .venv/bin/activate
 cp .env.example .env                 # Add your API keys
 alembic upgrade head                 # Apply migrations
@@ -140,10 +140,9 @@ arq app.services.queue.WorkerSettings  # Workers (separate terminal)
 
 # Frontend
 cd frontend && npm install && npm run dev  # Port 5173
-
-# Docker (runs everything)
-docker compose up -d
 ```
+
+**Note:** Requires Redis running locally (`brew install redis && redis-server`).
 
 ---
 
