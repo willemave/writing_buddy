@@ -134,15 +134,11 @@ pytest app/tests/ -v       # Run tests
 # Backend
 uv sync && . .venv/bin/activate
 cp .env.example .env                 # Add your API keys
-alembic upgrade head                 # Apply migrations
 uvicorn app.main:app --reload        # API server (port 8000)
-arq app.services.queue.WorkerSettings  # Workers (separate terminal)
 
-# Frontend
+# Frontend (separate terminal)
 cd frontend && npm install && npm run dev  # Port 5173
 ```
-
-**Note:** Requires Redis running locally (`brew install redis && redis-server`).
 
 ---
 

@@ -31,9 +31,6 @@ class Settings(BaseSettings):
     # Database
     database_url: str = "sqlite+aiosqlite:///./data/writingbuddy.db"
 
-    # Redis (for job queue)
-    redis_url: str = "redis://localhost:6379"
-
     # File storage
     storage_path: Path = Path("./data/storage")
 
