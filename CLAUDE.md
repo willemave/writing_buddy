@@ -133,14 +133,16 @@ pytest app/tests/ -v       # Run tests
 ```bash
 # Local development
 uv sync && . .venv/bin/activate
-alembic upgrade head
-scripts/start_server.sh              # API server
-scripts/start_workers.sh             # Task workers
-scripts/start_scrapers.sh            # Content scrapers
+cp .env.example .env                 # Add your API keys
+alembic upgrade head                 # Apply migrations
+uvicorn app.main:app --reload        # API server (port 8000)
+arq app.services.queue.WorkerSettings  # Workers (separate terminal)
 
-# Docker
-docker compose up -d                 # Start all services
-docker compose up -d --build         # Rebuild and start
+# Frontend
+cd frontend && npm install && npm run dev  # Port 5173
+
+# Docker (runs everything)
+docker compose up -d
 ```
 
 ---
